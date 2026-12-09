@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { site } from '@/lib/site';
 import { services } from '@/data/services';
 import { cases } from '@/data/cases';
+import { rentals } from '@/data/rentals';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/ydelser',
     '/cases',
+    '/boligudlejning',
     '/om-os',
     '/kundeanmeldelser',
     '/kontakt',
@@ -40,5 +42,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...caseRoutes];
+  const rentalRoutes = rentals.map((r) => ({
+    url: `${site.url}/boligudlejning/${r.slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...caseRoutes, ...rentalRoutes];
 }

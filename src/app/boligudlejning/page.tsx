@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { SectionHeading } from '@/components/SectionHeading';
 import { Reveal } from '@/components/Reveal';
 import { SceneImage } from '@/components/SceneImage';
@@ -167,10 +168,10 @@ export default function BoligudlejningPage() {
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {rentals.map((rental, i) => (
-            <Reveal
-              key={rental.slug}
-              delay={i * 0.06}
-              className="overflow-hidden rounded-3xl border border-forest-100 bg-white shadow-soft"
+            <Reveal key={rental.slug} delay={i * 0.06}>
+            <Link
+              href={`/boligudlejning/${rental.slug}`}
+              className="group flex h-full flex-col overflow-hidden rounded-3xl border border-forest-100 bg-white shadow-soft transition-all duration-300 ease-premium hover:-translate-y-1 hover:shadow-lift"
             >
               {rental.images && rental.images.length > 0 && (
                 <div className={`grid gap-0.5 bg-forest-100 ${rental.images.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
@@ -229,7 +230,15 @@ export default function BoligudlejningPage() {
                   <h4 className="font-display text-base font-semibold text-forest-900">Beskrivelse</h4>
                   <p className="mt-2 text-sm leading-relaxed text-forest-600">{rental.description}</p>
                 </div>
+
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-wood-600">
+                  Se boligen
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
               </div>
+            </Link>
             </Reveal>
           ))}
         </div>

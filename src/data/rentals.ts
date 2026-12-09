@@ -12,6 +12,10 @@ export type RentalListing = {
   availableFrom: string;
   description: string;
   images?: string[];
+  /** Fuldt billedgalleri til detaljesiden. Falder tilbage til images, hvis ikke sat. */
+  galleryImages?: string[];
+  /** Grundplaner til detaljesiden, vises i et separat afsnit */
+  floorPlans?: string[];
 };
 
 export const rentals: RentalListing[] = [
@@ -39,9 +43,18 @@ export const rentals: RentalListing[] = [
     description:
       'Vi opfører 8 nye lejeboliger i et roligt og grønt boligområde i Ødsted. Boligerne er under opførelse og forventes klar til indflytning efterår 2027. Er du interesseret, kan du allerede nu blive skrevet på vores interesseliste – kontakt os for at høre nærmere om de enkelte boliger.',
     images: ['/images/rental-lille-moelkaer-2-1.jpg'],
+    galleryImages: [
+      '/images/rental-lille-moelkaer-2-1.jpg',
+      '/images/rental-lille-moelkaer-2-sandpude-1.jpg',
+      '/images/rental-lille-moelkaer-2-sandpude-2.jpg',
+    ],
   },
 ];
 
 export function formatDKK(amount: number): string {
   return `kr. ${amount.toLocaleString('da-DK')},-`;
+}
+
+export function getRental(slug: string): RentalListing | undefined {
+  return rentals.find((r) => r.slug === slug);
 }
