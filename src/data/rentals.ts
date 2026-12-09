@@ -47,7 +47,6 @@ export const rentals: RentalListing[] = [
     images: ['/images/rental-lille-moelkaer-2-1.jpg'],
     galleryImages: [
       '/images/rental-lille-moelkaer-2-1.jpg',
-      '/images/rental-lille-moelkaer-2-sandpude-1.jpg',
       '/images/rental-lille-moelkaer-2-sandpude-2.jpg',
     ],
     floorPlans: [
