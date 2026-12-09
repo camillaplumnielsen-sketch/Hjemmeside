@@ -50,6 +50,10 @@ export const rentals: RentalListing[] = [
       '/images/rental-lille-moelkaer-2-sandpude-1.jpg',
       '/images/rental-lille-moelkaer-2-sandpude-2.jpg',
     ],
+    floorPlans: [
+      '/images/rental-lille-moelkaer-2-grundplan-1-4.jpg',
+      '/images/rental-lille-moelkaer-2-grundplan-5-8.jpg',
+    ],
     brochurePdf: '/documents/Lille-Moelkaer-II-plakat.pdf',
   },
 ];

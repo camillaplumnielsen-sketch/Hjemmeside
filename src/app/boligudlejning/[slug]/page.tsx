@@ -143,7 +143,7 @@ export default function RentalDetailPage({ params }: { params: { slug: string } 
       {rental.floorPlans && rental.floorPlans.length > 0 && (
         <section className="container-max pb-section">
           <SectionHeading eyebrow="Grundplaner" title="Se planløsningen" />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="mt-8 grid gap-6">
             {rental.floorPlans.map((src, i) => (
               <Reveal key={src} delay={i * 0.05} className="overflow-hidden rounded-2xl border border-forest-100 bg-white p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
