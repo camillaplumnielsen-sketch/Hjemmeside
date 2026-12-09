@@ -8,13 +8,25 @@ export function CTASection({
   primaryLabel = 'Få et gratis tilbud',
   phoneDisplay = site.phoneDisplay,
   phoneHref = telHref,
+  phone2Display,
+  phone2Href,
 }: {
   title?: string;
   description?: string;
   primaryLabel?: string;
   phoneDisplay?: string;
   phoneHref?: string;
+  phone2Display?: string;
+  phone2Href?: string;
 }) {
+  // Når telefonnummeret ikke er overstyret (fx til en bestemt kontaktperson),
+  // vises Dennis' og Kenneths navne og Kenneths nummer automatisk som en ekstra ring-knap.
+  const isDefaultPhone = phoneDisplay === site.phoneDisplay;
+  const phoneLabel = isDefaultPhone ? 'Dennis ' : '';
+  const secondPhoneDisplay = phone2Display ?? (isDefaultPhone ? '20 96 02 87' : undefined);
+  const secondPhoneHref = phone2Href ?? (isDefaultPhone ? 'tel:+4520960287' : undefined);
+  const secondPhoneLabel = isDefaultPhone ? 'Kenneth ' : '';
+
   return (
     <section className="container-max py-section">
       <Reveal>
@@ -29,8 +41,13 @@ export function CTASection({
                 {primaryLabel}
               </Link>
               <a href={phoneHref} className="btn-ghost-light w-full sm:w-auto">
-                Ring {phoneDisplay}
+                Ring {phoneLabel}{phoneDisplay}
               </a>
+              {secondPhoneDisplay && (
+                <a href={secondPhoneHref} className="btn-ghost-light w-full sm:w-auto">
+                  Ring {secondPhoneLabel}{secondPhoneDisplay}
+                </a>
+              )}
             </div>
           </div>
         </div>
