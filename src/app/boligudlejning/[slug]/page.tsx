@@ -74,7 +74,7 @@ export default function RentalDetailPage({ params }: { params: { slug: string } 
         <div className="grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <h2 className="font-display text-2xl font-semibold text-forest-900">Om boligen</h2>
-            <p className="mt-4 prose-brand">{rental.description}</p>
+            <p className="mt-4 whitespace-pre-line prose-brand">{rental.fullDescription ?? rental.description}</p>
           </div>
           <aside className="h-fit rounded-3xl border border-forest-100 bg-white p-6 shadow-soft">
             <h3 className="font-display text-lg font-semibold text-forest-900">Nøgletal</h3>
@@ -160,7 +160,12 @@ export default function RentalDetailPage({ params }: { params: { slug: string } 
         </Link>
       </section>
 
-      <CTASection title="Interesseret?" description="Kontakt os for yderligere information om boligen." />
+      <CTASection
+        title="Interesseret?"
+        description="Kontakt os for yderligere information om boligen."
+        phoneDisplay="25 31 87 17"
+        phoneHref="tel:+4525318717"
+      />
     </>
   );
 }
