@@ -10,7 +10,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { SetHeaderTheme } from '@/components/HeaderTheme';
 import { breadcrumbSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
-import { telHref, site } from '@/lib/site';
+import { mailHref } from '@/lib/site';
 
 export function generateStaticParams() {
   return rentals.map((r) => ({ slug: r.slug }));
@@ -110,13 +110,17 @@ export default function RentalDetailPage({ params }: { params: { slug: string } 
                 <dd className="font-medium text-forest-800">{rental.availableFrom}</dd>
               </div>
             </dl>
-            <div className="mt-6 flex flex-col gap-3 border-t border-forest-100 pt-6">
-              <Link href="/kontakt" className="btn-primary w-full">
-                Kontakt os om boligen
-              </Link>
-              <a href={telHref} className="btn-outline w-full">
-                Ring {site.phoneDisplay}
-              </a>
+            <div className="mt-6 border-t border-forest-100 pt-6">
+              <p className="font-display text-base font-semibold text-forest-900">Camilla Plum Nielsen</p>
+              <p className="text-sm text-wood-600">Ejendomsadministrator</p>
+              <div className="mt-4 flex flex-col gap-3">
+                <a href="tel:+4525318717" className="btn-primary w-full">
+                  Ring 25 31 87 17
+                </a>
+                <a href={mailHref} className="btn-outline w-full">
+                  Send en mail
+                </a>
+              </div>
             </div>
           </aside>
         </div>
