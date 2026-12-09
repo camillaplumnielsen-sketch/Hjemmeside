@@ -120,6 +120,19 @@ export default function RentalDetailPage({ params }: { params: { slug: string } 
                 <a href={mailHref} className="btn-outline w-full">
                   Send en mail
                 </a>
+                {rental.brochurePdf && (
+                  <a
+                    href={rental.brochurePdf}
+                    download
+                    className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-forest-700 hover:underline"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M12 3v12m0 0 4-4m-4 4-4-4" />
+                      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                    </svg>
+                    Download plakat (PDF)
+                  </a>
+                )}
               </div>
             </div>
           </aside>

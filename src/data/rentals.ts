@@ -16,6 +16,8 @@ export type RentalListing = {
   galleryImages?: string[];
   /** Grundplaner til detaljesiden, vises i et separat afsnit */
   floorPlans?: string[];
+  /** Downloadbar PDF-plakat/brochure til detaljesiden */
+  brochurePdf?: string;
 };
 
 export const rentals: RentalListing[] = [
@@ -48,6 +50,7 @@ export const rentals: RentalListing[] = [
       '/images/rental-lille-moelkaer-2-sandpude-1.jpg',
       '/images/rental-lille-moelkaer-2-sandpude-2.jpg',
     ],
+    brochurePdf: '/documents/Lille-Moelkaer-II-plakat.pdf',
   },
 ];
 
